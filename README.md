@@ -5,6 +5,8 @@ Built for small Bangladeshi online sellers who take orders in Messenger and ship
 
 Team Asterisk, BRAC University · Aethermind 2026 · Category: Daily Goods (FMCG) and Retail · SDG 8.3, 5.b
 
+**Live mockup:** https://tahsinmoin-debug.github.io/Chatcart/ (landing page, customer chat demo and seller dashboard, sample data)
+
 > **Round 1 status:** this repository contains documentation and a static UI mockup only.
 > Following the Aethermind rules, no backend, AI or database code is written before the build phase opens (11 December, 12:00 PM).
 
@@ -84,7 +86,8 @@ chatcart/
 │   ├── product.md       features and user flows
 │   ├── architecture.md  system design, Messenger integration, guardrails
 │   └── business.md      pricing, Year 1 plan, pilot plan
-└── mockup/              static UI mockup (Round 1)
+├── mockup/              static UI mockup (Round 1): landing page, chat demo, dashboard
+└── .github/workflows/   GitHub Pages deployment of the mockup
 ```
 
 ## SDG alignment
@@ -96,7 +99,7 @@ chatcart/
 
 As required by the Aethermind rules, we list the AI tools used in this project:
 
-- **Claude (Anthropic)**: market research, drafting the pitch deck text, the video script and these docs.
+- **Claude (Anthropic)**: market research, drafting the pitch deck text, the video script, these docs, and building the static mockup (HTML/CSS/JS).
 - **AI image generation**: the photos of people in the pitch deck are AI-generated illustrations and are labelled as such in the deck.
 
 *(Team: add any other AI tool you use, e.g. coding assistants, before each submission.)*

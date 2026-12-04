@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seller dashboard · ChatCart</title>
+  <meta name="description" content="ChatCart seller dashboard mockup: orders from Messenger with refusal risk, payment checks, returns and monthly insights. Sample data.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="assets/fonts/hind-siliguri-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="app-header">
+  <div class="wrap">
+    <a class="wordmark" translate="no" href="index.html" aria-label="ChatCart home">ChatCart</a>
+    <div class="shop"><span class="avatar" aria-hidden="true">RF</span> Rongdhonu Fashion <span class="note">Facebook Page connected</span> <span class="demo-flag">Sample data</span></div>
+    <a class="btn btn-ghost btn-small" href="chat.html">Customer chat demo</a>
+  </div>
+</header>
+
+<div class="dash">
+  <nav class="side" role="tablist" aria-label="Dashboard sections" aria-orientation="vertical">
+    <button role="tab" id="tab-orders" aria-controls="panel-orders" aria-selected="true">Orders <span class="count" id="need-count">2</span></button>
+    <button role="tab" id="tab-returns" aria-controls="panel-returns" aria-selected="false" tabindex="-1">Returns <span class="count">3</span></button>
+    <button role="tab" id="tab-insights" aria-controls="panel-insights" aria-selected="false" tabindex="-1">Insights</button>
+    <button class="muted" aria-disabled="true" tabindex="-1" title="Coming in the MVP">Products</button>
+    <button class="muted" aria-disabled="true" tabindex="-1" title="Coming in the MVP">Settings</button>
+  </nav>
+
+  <main id="main">
+    <!-- Orders -->
+    <section class="tabpanel" id="panel-orders" role="tabpanel" aria-labelledby="tab-orders">
+      <div class="summary">
+        <div><strong class="num">14</strong><span>New orders today</span></div>
+        <div><strong class="num" id="sum-need">2</strong><span>Need your confirm</span></div>
+        <div><strong class="num">Tk 18,450</strong><span>Cash to collect</span></div>
+        <div><strong class="num">3</strong><span>Refused this month</span></div>
+      </div>
+
+      <div class="work">
+        <div class="table-box">
+          <h2>Orders from Messenger</h2>
+          <table class="orders" aria-label="Orders">
+            <thead>
+              <tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="hide-sm">Area</th><th scope="col">Risk</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <aside class="detail" id="detail" aria-live="polite" aria-label="Order details"></aside>
+      </div>
+    </section>
+
+    <!-- Returns -->
+    <section class="tabpanel" id="panel-returns" role="tabpanel" aria-labelledby="tab-returns" hidden>
+      <div class="section-head" style="margin-bottom:20px">
+        <h2 style="font-size:2rem">Return requests</h2>
+        <p class="note">Customers ask in Messenger. ChatCart tags the reason; you decide.</p>
+      </div>
+      <div class="cards" id="returns"></div>
+    </section>
+
+    <!-- Insights -->
+    <section class="tabpanel" id="panel-insights" role="tabpanel" aria-labelledby="tab-insights" hidden>
+      <div class="section-head" style="margin-bottom:20px">
+        <h2 style="font-size:2rem">November insights</h2>
+        <p class="note">Written by ChatCart from your orders and returns this month.</p>
+      </div>
+      <div class="insight-grid">
+        <div>
+          <h2>Why parcels came back</h2>
+          <div class="bars">
+            <div class="bar"><span>Wrong size</span><i style="width:100%"></i><span>11</span></div>
+            <div class="bar"><span>Colour differs</span><i style="width:45%"></i><span>5</span></div>
+            <div class="bar"><span>Changed mind</span><i style="width:27%"></i><span>3</span></div>
+            <div class="bar"><span>Damaged</span><i style="width:18%"></i><span>2</span></div>
+          </div>
+          <p class="note">21 returns out of 312 delivered orders.</p>
+        </div>
+        <div>
+          <h2>What to do next</h2>
+          <p class="tip" lang="bn">Maroon kurti, Size M: এই মাসে ৬টি রিটার্ন, সবগুলো “ছোট হয়েছে”। পেজে সাইজ চার্ট দিন, অথবা M সাইজকে “ছোট মাপ” লিখে দিন।</p>
+          <p class="tip" lang="bn">Blue three-piece: ৩ জন বলেছেন রং ছবির চেয়ে গাঢ়। দিনের আলোতে তোলা একটা ছবি যোগ করুন।</p>
+          <p class="tip" lang="bn">চট্টগ্রামের নতুন কাস্টমাররা ১১টি অর্ডারের মধ্যে ৪টি ফেরত দিয়েছেন। এই এলাকায় ডেলিভারি চার্জ আগে নেওয়া চালু রাখুন।</p>
+        </div>
+        <div>
+          <h2>Refused parcels</h2>
+          <div class="bars">
+            <div class="bar"><span>September</span><i style="width:100%"></i><span>9</span></div>
+            <div class="bar"><span>October</span><i style="width:56%"></i><span>5</span></div>
+            <div class="bar"><span>November</span><i style="width:33%"></i><span>3</span></div>
+          </div>
+          <p class="note">Sample data. Real numbers will come from the pilot.</p>
+        </div>
+        <div>
+          <h2>Time saved</h2>
+          <p class="lede" style="font-size:1.1rem">ChatCart filled in 286 of 312 orders without you typing. 26 needed a question to the customer first.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const orders = [
+    { id: "CC-1043", name: "Sharmin", phone: "018XX-XXX907", item: "Blue three-piece, L", area: "Agrabad, Chattogram",
+      pay: "Tk 110 advance paid by bKash, Tk 1,850 on delivery", risk: ["high", 71], status: "wait",
+      chat: [["in", "L size. Chittagong e pathaben, Agrabad"], ["out", "Apu, delivery charge Tk 110 bKash e advance diben?"], ["in", "ok apu pathailam. TrxID BJK7A2XQ1M"]],
+      reasons: [["নতুন নম্বর, এই পেজে প্রথম অর্ডার", "+22"], ["ঢাকার বাইরে ডেলিভারি", "+18"], ["অন্য দোকানের ২টি পার্সেল ফেরত", "+31"]],
+      note: "Advance received, so the courier charge is covered even if she refuses." },
+    { id: "CC-1042", name: "Nusrat", phone: "017XX-XXX412", item: "Maroon kurti, M", area: "Mirpur 10, Dhaka",
+      pay: "Cash on delivery, Tk 1,310", risk: ["low", 12], status: "wait",
+      chat: [["in", "apu maroon kurti ta M size e ase? Mirpur 10 e pathaben"], ["out", "Ji apu, ase. Tk 1,250, delivery Tk 60. Nam ar phone number ta diben?"], ["in", "Nusrat, 017XX-XXX412. COD korbo"]],
+      reasons: [["পুরনো কাস্টমার, ৪টির মধ্যে ৪টি পার্সেল নিয়েছেন", "-20"], ["ঢাকার ভেতরে", "-5"]],
+      note: "Safe to ship as cash on delivery." },
+    { id: "CC-1041", name: "Farhana", phone: "019XX-XXX118", item: "Cotton saree, olive", area: "Uttara, Dhaka",
+      pay: "Paid in full by bKash, Tk 2,450", risk: ["low", 5], status: "booked",
+      chat: [["in", "saree ta nibo, bikash e full payment dilam"], ["out", "Payment paisi apu, dhonnobad!"]],
+      reasons: [["পুরো টাকা আগে পরিশোধ", "-30"]], note: "Pathao booking PTH-88407, pickup tomorrow." },
+    { id: "CC-1040", name: "Rafi", phone: "016XX-XXX563", item: "Panjabi, XL", area: "Zindabazar, Sylhet",
+      pay: "Cash on delivery, Tk 1,690", risk: ["mid", 46], status: "asked",
+      chat: [["in", "panjabi XL ta sylhet e pathan"], ["out", "Bhaiya, order ta confirm korben? Ji/Na likhe din."]],
+      reasons: [["নতুন নম্বর", "+22"], ["ঢাকার বাইরে ডেলিভারি", "+18"]],
+      note: "Confirmation message sent 2 hours ago. Waiting for his reply." },
+    { id: "CC-1039", name: "Mitu", phone: "015XX-XXX230", item: "Kids frock, 4 years", area: "Sonadanga, Khulna",
+      pay: "Cash on delivery, Tk 980", risk: ["high", 82], status: "hold",
+      chat: [["in", "frock ta 4 bochor er jonno khulna"], ["out", "Apu, delivery charge Tk 110 bKash e advance diben?"]],
+      reasons: [["নম্বরটিতে ৩টি পার্সেল ফেরত", "+40"], ["ঠিকানা অসম্পূর্ণ", "+20"], ["ঢাকার বাইরে ডেলিভারি", "+18"]],
+      note: "No reply to the advance request for 24 hours. On hold." },
+    { id: "CC-1038", name: "Tania", phone: "017XX-XXX655", item: "Hijab set of 3", area: "Dhanmondi, Dhaka",
+      pay: "Cash on delivery, Tk 890", risk: ["low", 18], status: "delivered",
+      chat: [["in", "hijab set ta dhanmondi"], ["out", "Order confirm apu, kal pouchabe."]],
+      reasons: [["ঢাকার ভেতরে", "-5"]], note: "Delivered and cash collected." },
+    { id: "CC-1037", name: "Ayesha", phone: "018XX-XXX341", item: "Printed kurti, S", area: "Tongi, Gazipur",
+      pay: "Cash on delivery, Tk 1,150", risk: ["mid", 38], status: "booked",
+      chat: [["in", "S size ta gazipur tongi"], ["out", "Apu, order ta confirm korben?"], ["in", "ji confirm"]],
+      reasons: [["নতুন নম্বর", "+22"], ["কনফার্মেশন মেসেজে উত্তর দিয়েছেন", "-10"]], note: "Confirmed in chat. Pathao booking PTH-88401." }
+  ];
+  const statusText = { wait: ["Needs your confirm", "wait"], asked: ["Confirmation sent", ""], hold: ["On hold", "hold"], booked: ["Courier booked", "done"], delivered: ["Delivered", "done"], cancelled: ["Cancelled", "hold"] };
+  const riskText = { low: "Low", mid: "Medium", high: "High" };
+  const $ = (id) => document.getElementById(id);
+  let selected = (location.hash || "").slice(1) || "CC-1043";
+  let booking = 88412;
+
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function renderRows() {
+    $("rows").innerHTML = orders.map((o) => {
+      const [label, cls] = statusText[o.status];
+      return `<tr data-id="${o.id}" tabindex="0" aria-selected="${o.id === selected}">
+        <td><strong>${o.id}</strong><span class="sub">${esc(o.item)}</span></td>
+        <td>${esc(o.name)}<span class="sub ph">${o.phone}</span></td>
+        <td class="hide-sm">${esc(o.area)}</td>
+        <td><span class="risk ${o.risk[0]}">${riskText[o.risk[0]]} ${o.risk[1]}</span></td>
+        <td><span class="status ${cls}">${label}</span></td>
+      </tr>`;
+    }).join("");
+    const need = orders.filter((o) => o.status === "wait").length;
+    $("need-count").textContent = need; $("sum-need").textContent = need;
+  }
+
+  function renderDetail() {
+    const o = orders.find((x) => x.id === selected) || orders[0];
+    const [label, cls] = statusText[o.status];
+    const chat = o.chat.map(([w, t]) => `<p class="bubble ${w}">${esc(t)}</p>`).join("");
+    const reasons = o.reasons.map(([r, v]) => `<li><span>${r}</span><b style="color:${v.startsWith("+") ? "var(--high)" : "var(--low)"}">${v}</b></li>`).join("");
+    let actions = "";
+    if (o.status === "wait") actions = `<button class="btn btn-solid" data-act="confirm">Confirm and book courier</button>
+      ${o.risk[0] !== "low" && !o.pay.includes("advance") ? '<button class="btn btn-ghost" data-act="advance">Ask for delivery charge first</button>' : ""}
+      <button class="btn btn-ghost" data-act="cancel">Cancel order</button>`;
+    else if (o.status === "hold" || o.status === "asked") actions = `<button class="btn btn-ghost" data-act="remind">Send a reminder</button><button class="btn btn-ghost" data-act="cancel">Cancel order</button>`;
+    $("detail").innerHTML = `
+      <header><h2>${o.id}</h2><span class="status ${cls}">${label}</span></header>
+      <div class="mini-thread" aria-label="Messenger chat excerpt">${chat}</div>
+      <dl class="fields">
+        <div><dt>Item</dt><dd>${esc(o.item)}</dd></div>
+        <div><dt>Customer</dt><dd>${esc(o.name)}, ${o.phone}</dd></div>
+        <div><dt>Deliver to</dt><dd>${esc(o.area)}</dd></div>
+        <div><dt>Payment</dt><dd>${esc(o.pay)}</dd></div>
+      </dl>
+      <div class="panel">
+        <h3>Refusal risk: <span class="risk ${o.risk[0]}">${riskText[o.risk[0]]}, ${o.risk[1]} of 100</span></h3>
+        <div class="meter ${o.risk[0]}"><i style="width:${o.risk[1]}%"></i></div>
+        <ul class="reasons" lang="bn">${reasons}</ul>
+      </div>
+      <p class="note">${esc(o.note)}</p>
+      ${actions ? `<div class="actions">${actions}</div>` : ""}`;
+  }
+
+  function select(id, focusRow) {
+    selected = id;
+    history.replaceState(null, "", "#" + id);
+    renderRows(); renderDetail();
+    if (focusRow) document.querySelector(`tr[data-id="${id}"]`)?.focus();
+  }
+
+  function toast(msg, undo) {
+    const t = $("toast"); t.textContent = msg;
+    if (undo) {
+      const u = document.createElement("button");
+      u.type = "button"; u.className = "toast-undo"; u.textContent = "Undo";
+      u.addEventListener("click", () => { t.classList.remove("show"); undo(); });
+      t.appendChild(u);
+    }
+    t.classList.add("show");
+    clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), undo ? 6000 : 3200);
+  }
+
+  $("rows").addEventListener("click", (e) => { const tr = e.target.closest("tr"); if (tr) select(tr.dataset.id); });
+  $("rows").addEventListener("keydown", (e) => {
+    const tr = e.target.closest("tr"); if (!tr) return;
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(tr.dataset.id, true); }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const sib = e.key === "ArrowDown" ? tr.nextElementSibling : tr.previousElementSibling;
+      if (sib) select(sib.dataset.id, true);
+    }
+  });
+
+  $("detail").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const o = orders.find((x) => x.id === selected);
+    if (b.dataset.act === "confirm") { o.status = "booked"; o.note = `Pathao booking PTH-${booking}, pickup tomorrow. Customer notified in Messenger.`; toast(`${o.id} confirmed. Pathao booking PTH-${booking++} created.`); }
+    if (b.dataset.act === "advance") { o.status = "asked"; o.note = "Advance request sent in Messenger. Waiting for bKash payment."; toast(`Asked ${o.name} for the delivery charge in Messenger.`); }
+    if (b.dataset.act === "cancel") {
+      const prev = { status: o.status, note: o.note };
+      o.status = "cancelled"; o.note = "Cancelled. The customer will be told in Messenger.";
+      toast(`${o.id} cancelled.`, () => { Object.assign(o, prev); renderRows(); renderDetail(); toast(`${o.id} restored.`); });
+    }
+    if (b.dataset.act === "remind") { toast(`Reminder sent to ${o.name} in Messenger.`); return; }
+    renderRows(); renderDetail();
+  });
+
+  // Returns
+  const returns = [
+    { id: "R-210", order: "CC-1029", item: "Maroon kurti, M", name: "Lamia", msg: "apu size ta choto hoise, L dewa jabe?", tag: "Wrong size", suggest: "Offer an exchange for L" },
+    { id: "R-209", order: "CC-1021", item: "Blue three-piece, M", name: "Rumana", msg: "rong ta chobir theke onek dark", tag: "Colour differs", suggest: "Refund after the parcel returns" },
+    { id: "R-208", order: "CC-1018", item: "Cotton saree", name: "Shathi", msg: "par er kache chhera ase", tag: "Damaged", suggest: "Ask for a photo, then refund" }
+  ];
+  $("returns").innerHTML = returns.map((r) => `
+    <article class="rcard">
+      <h3>${r.id}: ${esc(r.item)}</h3>
+      <p class="note">${r.name}, from order ${r.order}</p>
+      <p class="bubble in" style="max-width:100%">${esc(r.msg)}</p>
+      <p><span class="status wait">${r.tag}</span></p>
+      <p class="note">Suggested: ${r.suggest}</p>
+      <div class="actions"><button class="btn btn-solid btn-small" data-ret="${r.id}">Approve</button><button class="btn btn-ghost btn-small" data-ret="${r.id}" data-no="1">Decline</button></div>
+    </article>`).join("");
+  $("returns").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ret]"); if (!b) return;
+    const card = b.closest(".rcard");
+    card.querySelector(".actions").innerHTML = `<span class="status ${b.dataset.no ? "hold" : "done"}">${b.dataset.no ? "Declined" : "Approved"}</span>`;
+    toast(`${b.dataset.ret} ${b.dataset.no ? "declined" : "approved"}. The customer was told in Messenger.`);
+  });
+
+  // Tabs
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function openTab(tab, focus) {
+    tabs.forEach((t) => { const on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; $(t.getAttribute("aria-controls")).hidden = !on; });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((t, idx) => {
+    t.addEventListener("click", () => openTab(t));
+    t.addEventListener("keydown", (e) => {
+      const dir = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (dir) { e.preventDefault(); openTab(tabs[(idx + dir + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  if (!orders.some((o) => o.id === selected)) selected = "CC-1043";
+  renderRows(); renderDetail();
+})();
+</script>
+</body>
+</html>

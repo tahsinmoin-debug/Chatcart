@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer chat demo · ChatCart</title>
+  <meta name="description" content="Watch a Banglish Messenger conversation turn into a checked order. Static ChatCart mockup with sample data.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="assets/fonts/hind-siliguri-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="app-header">
+  <div class="wrap">
+    <a class="wordmark" translate="no" href="index.html" aria-label="ChatCart home">ChatCart</a>
+    <div class="shop">Customer chat demo <span class="demo-flag">Sample data</span></div>
+    <a class="btn btn-solid btn-small" href="dashboard.html">Seller dashboard</a>
+  </div>
+</header>
+
+<main id="main" class="chat-page">
+  <div class="chat-intro">
+    <h1>A Banglish chat becomes a checked order</h1>
+    <p class="lede">Play the conversation. On the left is what the customer sees in Messenger. On the right is what ChatCart builds for the seller, step by step.</p>
+  </div>
+
+  <section class="phone" aria-label="Messenger conversation with Rongdhonu Fashion">
+    <div class="phone-screen">
+      <div class="phone-top">
+        <span class="avatar" aria-hidden="true">RF</span>
+        <div class="who"><strong>Rongdhonu Fashion</strong><span>Replies with ChatCart</span></div>
+      </div>
+      <div class="thread" id="thread" aria-live="polite">
+        <p class="sys">Today 8:42 PM</p>
+      </div>
+      <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="composer" aria-hidden="true"><span>Aa</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="card-title">
+    <div class="controls">
+      <button class="btn btn-solid" id="next" type="button">Next message</button>
+      <button class="btn btn-ghost" id="play" type="button">Play all</button>
+      <button class="btn btn-ghost" id="restart" type="button">Restart</button>
+    </div>
+
+    <div class="order-card">
+      <header>
+        <h2 id="card-title">Order CC-1043</h2>
+        <span class="status" id="card-status">Listening to chat</span>
+      </header>
+
+      <dl class="fields">
+        <div><dt>Item</dt><dd id="f-item" class="empty">Not yet</dd></div>
+        <div><dt>Size</dt><dd id="f-size" class="empty">Not yet</dd></div>
+        <div><dt>Price</dt><dd id="f-price" class="empty">Not yet</dd></div>
+        <div><dt>Delivery charge</dt><dd id="f-delivery" class="empty">Not yet</dd></div>
+        <div><dt>Customer</dt><dd id="f-name" class="empty">Not yet</dd></div>
+        <div><dt>Phone</dt><dd id="f-phone" class="empty">Not yet</dd></div>
+        <div><dt>Address</dt><dd id="f-address" class="empty">Not yet</dd></div>
+        <div><dt>Payment</dt><dd id="f-payment" class="empty">Not yet</dd></div>
+      </dl>
+
+      <div class="panel hidden" id="risk-panel">
+        <h3>Refusal risk: <span class="risk high">High, 71 of 100</span></h3>
+        <div class="meter high"><i id="meter"></i></div>
+        <ul class="reasons" lang="bn">
+          <li>নতুন নম্বর, এই পেজে প্রথম অর্ডার <b>+22</b></li>
+          <li>ঢাকার বাইরে ডেলিভারি (চট্টগ্রাম) <b>+18</b></li>
+          <li>এই নম্বরে অন্য দোকানের ২টি পার্সেল ফেরত <b>+31</b></li>
+        </ul>
+        <p class="note" style="margin-top:10px">Your rule: above 60, ask for the delivery charge by bKash first.</p>
+      </div>
+
+      <div class="panel hidden" id="pay-panel">
+        <h3>Payment check</h3>
+        <p>bKash TrxID <strong>BJK7A2XQ1M</strong>, Tk 110 from 018XX-XXX907. <span class="risk low">Matched with your bKash statement</span></p>
+      </div>
+
+      <div class="hidden" id="alert-panel">
+        <p class="note" style="margin-bottom:8px">Sent to the seller on Telegram:</p>
+        <div class="alert-preview">
+          <b>New order CC-1043, needs your confirm</b>
+          Blue three-piece, L, Agrabad. High risk, delivery charge Tk 110 paid in advance. Collect Tk 1,850 on delivery.
+        </div>
+        <div class="actions" style="margin-top:14px">
+          <a class="btn btn-solid" href="dashboard.html#CC-1043">Open this order in the dashboard</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const steps = [
+    { who: "in", text: "assalamualaikum apu, ei blue three piece ta ase?" },
+    { who: "out", text: "Walaikumassalam apu! Ji ase. Dam Tk 1,850. Kon size lagbe?",
+      fill: { item: "Blue three-piece", price: "Tk 1,850" } },
+    { who: "in", text: "L size. Chittagong e pathaben, Agrabad",
+      fill: { size: "L" } },
+    { who: "out", text: "Thik ache apu. Chattogram e delivery charge Tk 110. Apnar nam, phone number ar full address ta diben?",
+      fill: { delivery: "Tk 110" } },
+    { who: "in", text: "Sharmin. 018XX-XXX907. House 12, Road 3, Agrabad. COD korbo",
+      fill: { name: "Sharmin", phone: "018XX-XXX907", address: "House 12, Road 3, Agrabad, Chattogram", payment: "Cash on delivery" },
+      after: "risk" },
+    { who: "out", text: "Apu, ei order ta confirm korte shudhu delivery charge Tk 110 bKash e advance diben? 01XXX-XXX250 (personal). Baki Tk 1,850 parcel haate pele diben.",
+      status: ["Waiting for advance", "wait"] },
+    { who: "in", text: "ok apu pathailam. TrxID BJK7A2XQ1M",
+      fill: { payment: "Tk 110 paid by bKash, Tk 1,850 on delivery" }, after: "pay" },
+    { who: "out", text: "Payment paisi apu, dhonnobad! Order confirm hole tracking number pathiye dibo.",
+      sys: "Order sent to the seller for confirmation", after: "alert",
+      status: ["Waiting for your confirm", "wait"] }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const thread = $("thread"), typing = $("typing");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, playing = false, busy = false;
+
+  function setField(key, val) {
+    const el = $("f-" + key);
+    el.textContent = val;
+    el.classList.remove("empty");
+    el.classList.add("fresh");
+    setTimeout(() => el.classList.remove("fresh"), 1400);
+  }
+
+  function addBubble(step) {
+    const p = document.createElement("p");
+    p.className = "bubble " + step.who + (step.who === "out" ? " bot" : "");
+    p.textContent = step.text;
+    if (step.who === "out") {
+      const by = document.createElement("span");
+      by.className = "by";
+      by.textContent = "Sent by ChatCart";
+      p.appendChild(by);
+    }
+    thread.appendChild(p);
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function addSys(text, ok) {
+    const s = document.createElement("p");
+    s.className = "sys" + (ok ? " ok" : "");
+    s.textContent = text;
+    thread.appendChild(s);
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function apply(step) {
+    addBubble(step);
+    if (step.fill) Object.entries(step.fill).forEach(([k, v]) => setField(k, v));
+    if (step.status) { $("card-status").textContent = step.status[0]; $("card-status").className = "status " + step.status[1]; }
+    if (step.after === "risk") {
+      $("risk-panel").classList.remove("hidden");
+      requestAnimationFrame(() => { $("meter").style.width = "71%"; });
+      $("card-status").textContent = "Checking risk";
+    }
+    if (step.after === "pay") { $("pay-panel").classList.remove("hidden"); addSys("bKash payment matched, Tk 110", true); }
+    if (step.sys) addSys(step.sys);
+    if (step.after === "alert") $("alert-panel").classList.remove("hidden");
+  }
+
+  function next() {
+    if (busy || i >= steps.length) return;
+    const step = steps[i++];
+    if (step.who === "out" && !reduce) {
+      busy = true;
+      typing.classList.add("on");
+      thread.appendChild(typing);
+      thread.scrollTop = thread.scrollHeight;
+      setTimeout(() => { typing.classList.remove("on"); apply(step); busy = false; done(); }, 700);
+    } else { apply(step); done(); }
+  }
+
+  function done() {
+    if (i >= steps.length) { $("next").disabled = true; $("next").textContent = "Conversation finished"; playing = false; $("play").textContent = "Play all"; return; }
+    if (playing) setTimeout(next, reduce ? 300 : 1300);
+  }
+
+  function restart() {
+    playing = false; busy = false; i = 0;
+    thread.innerHTML = '<p class="sys">Today 8:42 PM</p>';
+    document.querySelectorAll(".fields dd").forEach((d) => { d.textContent = "Not yet"; d.className = "empty"; });
+    ["risk-panel", "pay-panel", "alert-panel"].forEach((id) => $(id).classList.add("hidden"));
+    $("meter").style.width = "0";
+    $("card-status").textContent = "Listening to chat"; $("card-status").className = "status";
+    $("next").disabled = false; $("next").textContent = "Next message"; $("play").textContent = "Play all";
+  }
+
+  $("next").addEventListener("click", () => { playing = false; $("play").textContent = "Play all"; next(); });
+  $("play").addEventListener("click", () => {
+    if (i >= steps.length) restart();
+    playing = !playing;
+    $("play").textContent = playing ? "Pause" : "Play all";
+    if (playing) next();
+  });
+  $("restart").addEventListener("click", restart);
+})();
+</script>
+</body>
+</html>
