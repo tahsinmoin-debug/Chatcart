@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ChatCart: your shop's AI assistant in Messenger</title>
-  <meta name="description" content="ChatCart is an AI assistant for small online shops in Bangladesh. It takes orders from Messenger, flags risky cash-on-delivery parcels, matches bKash payments and books the courier, and waits for your confirm. Static mockup for Aethermind 2026.">
+  <meta name="description" content="ChatCart is an AI assistant for small online shops in Bangladesh. It takes orders from Messenger, flags risky cash-on-delivery parcels, matches bKash payments and books the courier, and waits for your confirmation. Static mockup for Aethermind 2026.">
   <meta name="theme-color" content="#0f3b2c">
   <link rel="preload" href="assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hind-siliguri-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/fonts.css?v=1796452808">
-  <link rel="stylesheet" href="assets/landing.css?v=1796452808">
+  <link rel="stylesheet" href="assets/fonts.css?v=1796454221">
+  <link rel="stylesheet" href="assets/landing.css?v=1796454221">
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="assets/vendor/lenis.min.js"></script>
-  <script defer src="assets/landing.js?v=1796452808"></script>
+  <script defer src="assets/landing.js?v=1796454221"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -87,7 +87,7 @@
   </div>
 
   <!-- Problem -->
-  <section class="problem" id="problem" aria-labelledby="problem-title">
+  <section class="problem grain" id="problem" aria-labelledby="problem-title">
     <div class="wrap">
       <div>
         <h2 id="problem-title">Every refused parcel is money you already spent.</h2>
@@ -193,7 +193,7 @@
           <h3>You tap confirm</h3>
           <p>You get a Telegram alert with everything you need. Nothing ships until you say so.</p>
           <div class="vig">
-            <div class="alertc"><b>New order CC-1043, needs your confirm</b>Blue three-piece, L, Agrabad. High risk, Tk 110 advance paid. Collect Tk 1,850 on delivery.</div>
+            <div class="alertc"><b>New order CC-1043, needs your confirmation</b>Blue three-piece, L, Agrabad. High risk, Tk 110 advance paid. Collect Tk 1,850 on delivery.</div>
             <span class="confirm-btn">Confirm and book courier<span class="tap" aria-hidden="true"></span></span>
           </div>
         </article>
@@ -225,30 +225,39 @@
   </section>
 
   <!-- Pricing -->
-  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+  <section class="pricing grain" id="pricing" aria-labelledby="pricing-title">
     <div class="wrap">
       <h2 id="pricing-title">Start free. Pay when it pays you back.</h2>
       <p class="lede">Most small shops never pay. Busy shops upgrade when ChatCart is already saving them money.</p>
       <div class="plans">
         <div class="plan free">
+          <p class="plan-tag">For shops just starting out</p>
           <h3>Free</h3>
-          <p class="price num">Tk 0</p>
-          <ul>
-            <li>Up to 100 orders a month</li>
-            <li>Banglish order capture in Messenger</li>
-            <li>Risk score and confirmation messages</li>
-            <li>Telegram alerts for new orders</li>
+          <p class="price num">Tk 0<small>forever</small></p>
+          <ul class="feat">
+            <li class="yes">Up to 100 orders a month</li>
+            <li class="yes">Banglish order capture in Messenger</li>
+            <li class="yes">Risk score and confirmation messages</li>
+            <li class="yes">Telegram alerts for new orders</li>
+            <li class="no">bKash and Nagad payment matching</li>
+            <li class="no">One-tap courier booking</li>
+            <li class="no">Return desk and monthly Bangla insights</li>
+            <li class="no">Team members</li>
           </ul>
-          <a class="btn btn-ink" href="dashboard.html">Open the seller dashboard</a>
+          <a class="btn btn-ghost" href="dashboard.html">Start free</a>
         </div>
         <div class="plan pro">
+          <span class="ribbon">Best for growing shops</span>
+          <p class="plan-tag">For shops with 100+ orders a month</p>
           <h3>Pro</h3>
           <p class="price num">Tk 699<small>a month</small></p>
-          <ul>
-            <li>Unlimited orders, 3 team members</li>
-            <li>bKash and Nagad payment matching</li>
-            <li>One-tap courier booking</li>
-            <li>Return desk and monthly Bangla insights</li>
+          <p class="per-day">About Tk 23 a day, less than one refused parcel</p>
+          <ul class="feat">
+            <li class="yes">Everything in Free, with unlimited orders</li>
+            <li class="yes plus">bKash and Nagad payment matching</li>
+            <li class="yes plus">One-tap courier booking</li>
+            <li class="yes plus">Return desk and monthly Bangla insights</li>
+            <li class="yes plus">3 team members</li>
           </ul>
           <a class="btn btn-tape" href="dashboard.html">See Pro in the dashboard</a>
         </div>

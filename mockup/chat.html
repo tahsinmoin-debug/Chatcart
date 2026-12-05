@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#0f3b2c">
   <link rel="preload" href="assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/fonts.css?v=1796452808">
-  <link rel="stylesheet" href="assets/style.css?v=1796452808">
+  <link rel="stylesheet" href="assets/fonts.css?v=1796454221">
+  <link rel="stylesheet" href="assets/style.css?v=1796454221">
 </head>
-<body>
+<body class="app">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="app-header">
@@ -44,7 +44,7 @@
 
   <section aria-labelledby="card-title">
     <div class="controls">
-      <button class="btn btn-solid" id="next" type="button">Next message</button>
+      <button class="btn btn-solid nudge" id="next" type="button">Next message</button>
       <button class="btn btn-ghost" id="play" type="button">Play all</button>
       <button class="btn btn-ghost" id="restart" type="button">Restart</button>
     </div>
@@ -85,7 +85,7 @@
       <div class="hidden" id="alert-panel">
         <p class="note" style="margin-bottom:8px">Sent to the seller on Telegram:</p>
         <div class="alert-preview">
-          <b>New order CC-1043, needs your confirm</b>
+          <b>New order CC-1043, needs your confirmation</b>
           Blue three-piece, L, Agrabad. High risk, delivery charge Tk 110 paid in advance. Collect Tk 1,850 on delivery.
         </div>
         <div class="actions" style="margin-top:14px">
@@ -115,7 +115,7 @@
       fill: { payment: "Tk 110 paid by bKash, Tk 1,850 on delivery" }, after: "pay" },
     { who: "out", text: "Payment paisi apu, dhonnobad! Order confirm hole tracking number pathiye dibo.",
       sys: "Order sent to the seller for confirmation", after: "alert",
-      status: ["Waiting for your confirm", "wait"] }
+      status: ["Waiting for your confirmation", "wait"] }
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -194,8 +194,8 @@
     $("next").disabled = false; $("next").textContent = "Next message"; $("play").textContent = "Play all";
   }
 
-  $("next").addEventListener("click", () => { playing = false; $("play").textContent = "Play all"; next(); });
-  $("play").addEventListener("click", () => {
+  $("next").addEventListener("click", () => { $("next").classList.remove("nudge"); playing = false; $("play").textContent = "Play all"; next(); });
+  $("play").addEventListener("click", () => { $("next").classList.remove("nudge");
     if (i >= steps.length) restart();
     playing = !playing;
     $("play").textContent = playing ? "Pause" : "Play all";
@@ -204,5 +204,6 @@
   $("restart").addEventListener("click", restart);
 })();
 </script>
+<script src="assets/app-fx.js?v=1796454221"></script>
 </body>
 </html>
