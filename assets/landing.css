@@ -415,3 +415,28 @@ html, body { overflow-x: clip; max-width: 100%; }
 .pricing { background: radial-gradient(800px 500px at 100% 0%, rgba(245,195,59,.22), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(31,107,81,.14), transparent 60%), #eef1ec; }
 .problem.grain::after, .pricing.grain::after { opacity: .18; mix-blend-mode: multiply; z-index: 0; }
 .problem .wrap, .pricing .wrap { position: relative; z-index: 2; }
+
+/* Pricing v3: aligned cards, inline badges, callout */
+.plans { grid-template-columns: 1fr 1fr; align-items: stretch; gap: 26px; }
+.plan, .plan.free, .plan.pro { padding: 34px; transform: none; }
+.plan.pro { box-shadow: 0 30px 70px rgba(15,59,44,.35), 0 0 0 3px var(--tape); }
+.plan:hover, .plan.pro:hover { transform: translateY(-6px); }
+.ribbon { position: static; align-self: flex-start; transform: none; padding: 5px 14px; border-radius: 999px; font-size: .8rem; box-shadow: none; margin-bottom: -2px; }
+.ribbon.ghost { background: #eef1ee; color: var(--ink-soft); }
+.plan-tag { margin-bottom: -10px; }
+.plan .btn { margin-top: auto; align-self: stretch; }
+.payback { display: flex; align-items: center; gap: 16px; margin-top: 28px; padding: 18px 22px; background: var(--white); border-radius: 18px; border-left: 6px solid var(--tape); box-shadow: 0 16px 36px rgba(15,31,25,.1); font-size: 1.08rem; line-height: 1.5; }
+.payback b { background: none; padding: 0; font-weight: 700; }
+.payback .num { background: var(--tape); padding: 1px 8px; border-radius: 6px; white-space: nowrap; }
+.pb-ico { width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--forest); color: var(--tape); display: grid; place-items: center; font-family: "Anek Bangla", var(--display); font-weight: 700; font-size: 1.4rem; }
+@media (max-width: 680px) { .plan, .plan.free, .plan.pro { padding: 26px 22px; } .plan.pro .plan-tag { margin-top: 0; } .payback { align-items: flex-start; font-size: 1rem; } }
+/* Pricing fixes: hover uses `translate` so nothing fights over `transform`; phones get one column */
+.plan, .plan.free, .plan.pro { transform: none !important; transition: translate .3s ease, box-shadow .3s ease; }
+.plan:hover, .plan.pro:hover { translate: 0 -6px; }
+.plans { position: relative; z-index: 1; }
+.payback { position: relative; z-index: 2; }
+@media (max-width: 680px) {
+  .plans { grid-template-columns: 1fr; }
+  .plan.pro { order: -1; }
+}
+@media (prefers-reduced-motion: reduce) { .plan:hover, .plan.pro:hover { translate: none; } }

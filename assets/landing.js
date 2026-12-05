@@ -138,7 +138,6 @@
   gsap.utils.toArray(".problem h2, .pricing h2, .final h2").forEach((el) => {
     gsap.from(el, { "--w": 60, autoAlpha: 0, y: 30, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } });
   });
-  gsap.from(".plan", { autoAlpha: 0, y: 50, stagger: 0.15, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".plans", start: "top 80%" } });
   gsap.from(".final-box", { rotate: -20, y: 80, autoAlpha: 0, duration: 1, ease: "back.out(1.6)", scrollTrigger: { trigger: ".final", start: "top 75%" } });
 
   window.addEventListener("load", () => ScrollTrigger.refresh());
