@@ -35,8 +35,9 @@
   gsap.set(h(6), { autoAlpha: 0, scale: 1.6 });
 
   const tl = gsap.timeline({ delay: 0.15 });
-  tl.from(".hero h1 .ln", { "--w": 50, autoAlpha: 0, y: 40, duration: 1.1, ease: "power3.out", stagger: 0.12 })
-    .from(".hero .lede, .hero .cta-row, .hero .small", { autoAlpha: 0, y: 18, duration: 0.7, stagger: 0.08, ease: "power2.out" }, "-=0.6")
+  tl.from(".offer", { autoAlpha: 0, scale: 1.6, rotate: -12, duration: 0.45, ease: "power4.in" })
+    .from(".hero h1 .ln", { "--w": 50, autoAlpha: 0, y: 40, duration: 1.1, ease: "power3.out", stagger: 0.12 })
+    .from(".hero .subhead, .hero .lede, .hero .cta-row", { autoAlpha: 0, y: 18, duration: 0.7, stagger: 0.08, ease: "power2.out" }, "-=0.6")
     .from(".hphone", { autoAlpha: 0, y: 60, rotate: 10, duration: 0.9, ease: "power3.out" }, "-=0.9")
     .to(h(1), { autoAlpha: 1, y: 0, duration: 0.4 }, "+=0.2")
     .to(dots, { autoAlpha: 1, duration: 0.2 }, "+=0.25")
