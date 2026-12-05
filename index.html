@@ -3,198 +3,241 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ChatCart: Messenger orders, ready to ship</title>
-  <meta name="description" content="ChatCart reads Banglish order messages in your Facebook Page inbox, fills in the order, flags risky cash-on-delivery orders and waits for your confirm. Static mockup for Aethermind 2026.">
-  <meta name="theme-color" content="#ededea">
+  <title>ChatCart: from a Banglish message to a parcel at the door</title>
+  <meta name="description" content="ChatCart reads Banglish order messages in your Facebook Page inbox, writes the order, checks cash-on-delivery risk and waits for your tap before anything ships. Static mockup for Aethermind 2026.">
+  <meta name="theme-color" content="#0f3b2c">
+  <link rel="preload" href="assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hind-siliguri-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/landing.css">
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/landing.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="top">
   <div class="wrap">
-    <a class="wordmark" translate="no" href="index.html" aria-label="ChatCart home">ChatCart</a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="#how">How it works</a>
+    <a class="logo" href="index.html" translate="no"><span class="logo-box" aria-hidden="true"></span>ChatCart</a>
+    <nav aria-label="Main">
+      <a href="#journey">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="chat.html">Chat demo</a>
-      <a class="btn btn-solid btn-small" href="dashboard.html">Seller dashboard</a>
+      <a class="btn btn-tape" href="dashboard.html">Seller dashboard</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
+  <!-- Hero -->
+  <section class="hero grain" aria-labelledby="hero-title">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <svg class="route-bg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-40 760 C 260 640, 420 820, 700 640 S 1100 360, 1480 300" fill="none" stroke="#f3f5f1" stroke-width="2" stroke-dasharray="10 12"/>
+    </svg>
     <div class="wrap">
       <div>
-        <h1 id="hero-title">Turn Messenger chats into orders you can trust.</h1>
-        <p class="lede">ChatCart sits in your Facebook Page inbox. It reads Banglish order messages, fills in the order for you, flags cash-on-delivery orders that are likely to be refused, and waits for your tap before anything ships.</p>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="chat.html">Try the customer chat</a>
-          <a class="btn btn-ghost" href="dashboard.html">Open the seller dashboard</a>
+        <h1 id="hero-title">
+          <span class="ln">From a Banglish</span>
+          <span class="ln">message to a parcel</span>
+          <span class="ln">at the door.</span>
+        </h1>
+        <p class="lede">ChatCart sits in your Facebook Page inbox. It reads the order, checks if a cash-on-delivery parcel is likely to come back, and waits for your tap before anything ships.</p>
+        <div class="cta-row">
+          <a class="btn btn-tape" href="#journey">Follow a parcel's journey</a>
+          <a class="btn btn-line" href="chat.html">Try the live chat demo</a>
         </div>
-        <p class="note">Free for your first 100 orders a month.</p>
+        <p class="small">Free for your first 100 orders a month.</p>
       </div>
 
-      <div class="convert" aria-label="Example: a Messenger chat becomes an order slip">
-        <div class="chat-strip">
-          <div class="chat-head"><span class="avatar" aria-hidden="true">RF</span> Rongdhonu Fashion</div>
-          <p class="bubble in">apu <mark>maroon kurti</mark> ta <mark>M size</mark> e ase? <mark>Mirpur 10</mark> e pathaben</p>
-          <p class="bubble out">Ji apu, ase. Tk 1,250, delivery Tk 60. Apnar nam ar phone number ta diben?</p>
-          <p class="bubble in"><mark>Nusrat</mark>, 017XX-XXX412. <mark>COD</mark> korbo</p>
-        </div>
-
-        <div class="slip">
-          <div class="slip-top">
-            <strong>Order CC-1042</strong>
-            <span class="barcode" aria-hidden="true"></span>
+      <div class="stage" aria-label="Example: a customer orders in Messenger and ChatCart writes the parcel label">
+        <div class="hphone">
+          <div class="hscreen">
+            <div class="hbar"><span class="av" aria-hidden="true">RF</span><div>Rongdhonu Fashion<small>Replies with ChatCart</small></div></div>
+            <div class="hthread">
+              <p class="b in" data-h="1">apu <mark>maroon kurti</mark> ta <mark>M size</mark> e ase? <mark>Mirpur 10</mark> e pathaben</p>
+              <div class="dots" data-h="2" aria-hidden="true"><i></i><i></i><i></i></div>
+              <p class="b out" data-h="3">Ji apu, ase! Tk 1,250 + delivery Tk 60. Nam ar number ta diben?<span class="by">Sent by ChatCart</span></p>
+              <p class="b in" data-h="4"><mark>Nusrat</mark>, 017XX-XXX412. <mark>COD</mark> korbo</p>
+            </div>
           </div>
+        </div>
+        <div class="plabel" data-h="5">
+          <h3>Order CC-1042 <span>written by ChatCart</span></h3>
           <dl>
-            <dt>Item</dt><dd>Maroon kurti, size M</dd>
-            <dt>Customer</dt><dd>Nusrat, 017XX-XXX412</dd>
-            <dt>Deliver to</dt><dd>Mirpur 10, Dhaka</dd>
-            <dt>Payment</dt><dd>Cash on delivery, <span class="num">Tk 1,310</span></dd>
-            <dt>Refusal risk</dt><dd><span class="risk low">Low, 12 of 100</span></dd>
+            <dt>Item</dt><dd>Maroon kurti, M</dd>
+            <dt>To</dt><dd>Nusrat, Mirpur 10</dd>
+            <dt>Payment</dt><dd>COD, <span class="num">Tk 1,310</span></dd>
+            <dt>Risk</dt><dd><span class="risk low">Low, 12</span></dd>
           </dl>
-          <span class="stamp">Waiting for your confirm</span>
+          <span class="stampy" data-h="6">Ready for your tap</span>
         </div>
       </div>
     </div>
+    <a class="scroll-cue" href="#problem"><span>Scroll</span><i aria-hidden="true"></i></a>
   </section>
 
-  <section class="section section-ink" aria-labelledby="problem-title">
-    <div class="wrap problem-grid">
+  <!-- Tape bands -->
+  <div class="tapes" aria-hidden="true">
+    <div class="band one"><div class="run"><span>apu M size ase?</span><span>bikash e dibo</span><span>Agrabad e pathan</span><span>COD korbo</span><span>kobe pabo apu?</span><span>advance lagbe?</span><span>L ta dewa jabe?</span><span>return dite chai</span></div><div class="run"><span>apu M size ase?</span><span>bikash e dibo</span><span>Agrabad e pathan</span><span>COD korbo</span><span>kobe pabo apu?</span><span>advance lagbe?</span><span>L ta dewa jabe?</span><span>return dite chai</span></div></div>
+    <div class="band two"><div class="run"><span>order written</span><span>risk checked</span><span>bKash matched</span><span>courier booked</span><span>parcel delivered</span><span>returns explained</span></div><div class="run"><span>order written</span><span>risk checked</span><span>bKash matched</span><span>courier booked</span><span>parcel delivered</span><span>returns explained</span></div></div>
+  </div>
+
+  <!-- Problem -->
+  <section class="problem" id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
       <div>
-        <div class="section-head">
-          <h2 id="problem-title">Every refused parcel is money you already spent.</h2>
-          <p class="lede">Most Facebook shops in Bangladesh still run on Messenger, a notebook and cash on delivery.</p>
-        </div>
+        <h2 id="problem-title">Every refused parcel is money you already spent.</h2>
+        <p class="lede">Most Facebook shops in Bangladesh run on Messenger, a notebook and cash on delivery. Every order is typed by hand, and too many come back.</p>
         <ul class="facts">
-          <li>About 2 to 2.5 lakh people sell on Facebook, and around 60,000 of them sell every week. <span class="src">e-CAB, 2024</span></li>
-          <li>Every order is typed by hand: chat, then notebook or Excel, then the courier panel, then a bKash SMS check. <span class="src">How sellers describe it</span></li>
-          <li>More than 60% of online orders are cash on delivery, and 20 to 30% of unchecked COD orders are refused at the door. <span class="src">Industry estimate, 2026</span></li>
-          <li>70% of the Facebook businesses started since Covid are run by women, often from home and alone. <span class="src">Meta, 2022</span></li>
+          <li><strong class="num">2-2.5 lakh</strong><span>people sell on Facebook, about 60,000 of them every week<small>e-CAB, 2024</small></span></li>
+          <li><strong class="num">60%+</strong><span>of online orders are cash on delivery<small>Industry estimate, 2026</small></span></li>
+          <li><strong class="num">20-30%</strong><span>of unchecked COD orders are refused at the door<small>Industry estimate, 2026</small></span></li>
+          <li><strong class="num">70%</strong><span>of Facebook businesses started since Covid are run by women<small>Meta, 2022</small></span></li>
         </ul>
       </div>
-
-      <div class="receipt" aria-labelledby="receipt-title">
-        <h3 id="receipt-title">One month of COD, unchecked</h3>
-        <p class="note">A seller shipping outside Dhaka, Pathao rates</p>
-        <table>
-          <caption class="sr-only">Monthly loss from refused parcels</caption>
-          <tbody>
-            <tr><td>Cash-on-delivery orders</td><td>100</td></tr>
-            <tr><td>Refused at the door (20%)</td><td>20</td></tr>
-            <tr><td>Delivery charge, 20 × Tk 110</td><td>Tk 2,200</td></tr>
-            <tr><td>Return charge, 20 × Tk 55</td><td>Tk 1,100</td></tr>
-            <tr class="total"><td>Lost this month</td><td>Tk 3,300</td></tr>
-          </tbody>
-        </table>
+      <div>
+        <div class="receipt" aria-labelledby="receipt-title">
+          <h3 id="receipt-title">One month of COD, unchecked</h3>
+          <p class="note">A seller shipping outside Dhaka at Pathao rates</p>
+          <table>
+            <caption class="sr-only">Monthly loss from refused parcels</caption>
+            <tbody>
+              <tr><td>Cash-on-delivery orders</td><td><span data-count="100">100</span></td></tr>
+              <tr><td>Refused at the door (20%)</td><td><span data-count="20">20</span></td></tr>
+              <tr><td>Delivery charge, 20 × Tk 110</td><td>Tk <span data-count="2200">2,200</span></td></tr>
+              <tr><td>Return charge, 20 × Tk 55</td><td>Tk <span data-count="1100">1,100</span></td></tr>
+              <tr class="total"><td>Lost</td><td>Tk <span data-count="3300">3,300</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src">Sources: e-CAB and Pathao CEO via The Business Standard (2024); Meta (2022); EOMSBD (2026); Pathao rate card (2026).</p>
       </div>
     </div>
   </section>
 
-  <section class="section" id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="how-title">How it works</h2>
-        <p class="lede">Your customers keep chatting in Messenger. Nothing new to install for them.</p>
+  <!-- Journey -->
+  <section class="journey grain" id="journey" aria-labelledby="journey-title">
+    <div class="jpin">
+      <div class="jhead">
+        <div class="wrap">
+          <h2 id="journey-title">Follow one parcel</h2>
+          <p>Sharmin in Chattogram orders a blue three-piece. Here is everything ChatCart does before it reaches her door.</p>
+        </div>
       </div>
-      <ol class="steps">
-        <li>
-          <h3>A customer messages your Page</h3>
-          <p>ChatCart replies in Banglish and asks for anything missing, like size or address.</p>
-        </li>
-        <li>
-          <h3>The order fills itself in</h3>
-          <p>Item, size, name, phone, area and payment are pulled from the chat into an order card.</p>
-        </li>
-        <li>
-          <h3>Risky orders get checked</h3>
-          <p>A confirmation message, or a small bKash advance for the delivery charge, before you ship.</p>
-        </li>
-        <li>
-          <h3>You tap confirm</h3>
-          <p>The courier is booked and your customer gets an update. Nothing ships without you.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
 
-  <section class="section" aria-labelledby="features-title" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="features-title">Built for how Facebook shops really sell</h2>
-      </div>
-      <div class="features">
-        <article class="feature">
-          <div>
-            <h3>Understands Banglish, asks when unsure</h3>
-            <p>“bikash e dibo”, “Agrabad e pathan”, “L ta ase?” ChatCart turns messy chat into clean order fields. If it is not sure, it asks the customer a short question instead of guessing.</p>
-          </div>
-          <div class="demo-box" aria-label="Example of fields read from a chat">
-            <p class="bubble in" style="max-width:100%">blue three piece ta L size, Agrabad e pathaben. bikash e dibo</p>
-            <div class="field-row"><span>Item</span><span>Blue three-piece</span></div>
-            <div class="field-row"><span>Size</span><span>L</span></div>
-            <div class="field-row"><span>Area</span><span>Agrabad, Chattogram</span></div>
-            <div class="field-row"><span>Payment</span><span>bKash</span></div>
-            <div class="field-row"><span>Phone</span><span style="color:var(--high)">Missing, asking customer</span></div>
+      <div class="track" id="track">
+        <article class="stop">
+          <p class="stop-n">Stop 1</p>
+          <h3>She messages the Page</h3>
+          <p>In Banglish, with typos, at 11 at night. ChatCart replies right away.</p>
+          <div class="vig">
+            <p class="b in">assalamualaikum apu, blue three piece ta L size ase? Agrabad e pathaben</p>
+            <p class="b out">Walaikumassalam apu! Ji ase, Tk 1,850. Nam, number ar full address ta diben?<span class="by">Sent by ChatCart</span></p>
+            <p class="b in">Sharmin, 018XX-XXX907, house 12 road 3 Agrabad. COD korbo</p>
           </div>
         </article>
 
-        <article class="feature">
-          <div>
-            <h3>Explains every risk score in Bangla</h3>
-            <p>Each order gets a refusal risk from 0 to 100, with the reasons spelled out. You set when ChatCart sends a confirmation message and when it asks for the delivery charge in advance.</p>
-          </div>
-          <div class="demo-box" aria-label="Example risk score with reasons">
-            <div class="field-row"><span>Order CC-1043</span><span class="risk high">High, 71 of 100</span></div>
-            <ul class="reason-list" lang="bn">
-              <li>নতুন নম্বর, প্রথম অর্ডার <b>+22</b></li>
-              <li>ঢাকার বাইরে ডেলিভারি <b>+18</b></li>
-              <li>অন্য দোকানে ২টি পার্সেল ফেরত <b>+31</b></li>
-            </ul>
-            <p class="note">Suggested: ask for the Tk 110 delivery charge by bKash first.</p>
+        <article class="stop">
+          <p class="stop-n">Stop 2</p>
+          <h3>The order writes itself</h3>
+          <p>Item, size, address and payment come straight from the chat. If something is missing, ChatCart asks instead of guessing.</p>
+          <div class="vig">
+            <dl class="ofields" data-fill>
+              <div><dt>Item</dt><dd>Blue three-piece</dd></div>
+              <div><dt>Size</dt><dd>L</dd></div>
+              <div><dt>Customer</dt><dd>Sharmin</dd></div>
+              <div><dt>Phone</dt><dd>018XX-XXX907</dd></div>
+              <div><dt>Address</dt><dd>House 12, Road 3, Agrabad</dd></div>
+              <div><dt>Payment</dt><dd>Cash on delivery</dd></div>
+            </dl>
           </div>
         </article>
 
-        <article class="feature">
-          <div>
-            <h3>Learns why parcels come back</h3>
-            <p>Customers request returns in chat. ChatCart logs the reason and, once a month, tells you in plain Bangla what to fix.</p>
-          </div>
-          <div class="demo-box" aria-label="Example return insights">
-            <div class="bars">
-              <div class="bar"><span>Wrong size</span><i style="width:100%"></i><span>11</span></div>
-              <div class="bar"><span>Colour differs</span><i style="width:45%"></i><span>5</span></div>
-              <div class="bar"><span>Damaged</span><i style="width:18%"></i><span>2</span></div>
-              <div class="bar"><span>Changed mind</span><i style="width:27%"></i><span>3</span></div>
+        <article class="stop">
+          <p class="stop-n">Stop 3</p>
+          <h3>It checks the risk</h3>
+          <p>A score from 0 to 100, with the reasons in Bangla. No black box.</p>
+          <div class="vig">
+            <div class="gauge-wrap">
+              <div class="gauge">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="50" fill="none" stroke-width="12"/><circle class="fg" id="gauge-fg" cx="60" cy="60" r="50" fill="none" stroke-width="12" stroke-dasharray="314.16" stroke-dashoffset="91.1"/></svg>
+                <b><span><span id="gauge-num">71</span><small>High risk</small></span></b>
+              </div>
+              <ul class="rlist" lang="bn">
+                <li>নতুন নম্বর, প্রথম অর্ডার <b>+22</b></li>
+                <li>ঢাকার বাইরে ডেলিভারি <b>+18</b></li>
+                <li>অন্য দোকানে ২টি পার্সেল ফেরত <b>+31</b></li>
+              </ul>
             </div>
-            <p class="tip" lang="bn">Maroon kurti, Size M: এই মাসে ৬টি রিটার্ন। পেজে সাইজ চার্ট দিন।</p>
           </div>
         </article>
+
+        <article class="stop">
+          <p class="stop-n">Stop 4</p>
+          <h3>Risky? Delivery charge first</h3>
+          <p>Above your limit, ChatCart asks for just the delivery charge by bKash, then checks the payment for you.</p>
+          <div class="vig">
+            <p class="b out">Apu, confirm korte shudhu delivery charge Tk 110 bKash e advance diben? Baki Tk 1,850 parcel pele.<span class="by">Sent by ChatCart</span></p>
+            <p class="b in">pathailam apu. TrxID BJK7A2XQ1M</p>
+            <p class="match"><i aria-hidden="true">✓</i> Tk 110 matched with your bKash statement</p>
+          </div>
+        </article>
+
+        <article class="stop">
+          <p class="stop-n">Stop 5</p>
+          <h3>You tap confirm</h3>
+          <p>You get a Telegram alert with everything you need. Nothing ships until you say so.</p>
+          <div class="vig">
+            <div class="alertc"><b>New order CC-1043, needs your confirm</b>Blue three-piece, L, Agrabad. High risk, Tk 110 advance paid. Collect Tk 1,850 on delivery.</div>
+            <span class="confirm-btn">Confirm and book courier<span class="tap" aria-hidden="true"></span></span>
+          </div>
+        </article>
+
+        <article class="stop">
+          <p class="stop-n">Stop 6</p>
+          <h3>Delivered, and it learns</h3>
+          <p>The courier is booked in one tap. Returns are logged with a reason, so next month has fewer.</p>
+          <div class="vig">
+            <ul class="timeline">
+              <li><span>Courier booked</span><span>Fri 9:10 AM</span></li>
+              <li><span>Picked up</span><span>Fri 2:40 PM</span></li>
+              <li><span>Delivered, Tk 1,850 collected</span><span>Sun 1:15 PM</span></li>
+            </ul>
+            <p class="tipc" lang="bn">এই মাসে Size M কুর্তিতে ৬টি রিটার্ন। পেজে সাইজ চার্ট দিন।</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="rail" aria-hidden="true">
+        <div class="wrap">
+          <div class="rail-line"></div>
+          <div class="rail-fill" id="rail-fill"></div>
+          <div class="rail-dots" id="rail-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="parcel" id="parcel"></span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="pricing" aria-labelledby="pricing-title" style="padding-top:0">
+  <!-- Pricing -->
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="pricing-title">Start free. Pay when it pays you back.</h2>
-      </div>
+      <h2 id="pricing-title">Start free. Pay when it pays you back.</h2>
+      <p class="lede">Most small shops never pay. Busy shops upgrade when ChatCart is already saving them money.</p>
       <div class="plans">
-        <div class="plan">
+        <div class="plan free">
           <h3>Free</h3>
           <p class="price num">Tk 0</p>
           <ul>
             <li>Up to 100 orders a month</li>
             <li>Banglish order capture in Messenger</li>
-            <li>Refusal risk score and confirmation messages</li>
+            <li>Risk score and confirmation messages</li>
             <li>Telegram alerts for new orders</li>
           </ul>
-          <a class="btn btn-solid" href="dashboard.html">Open the seller dashboard</a>
+          <a class="btn btn-ink" href="dashboard.html">Open the seller dashboard</a>
         </div>
         <div class="plan pro">
           <h3>Pro</h3>
@@ -205,21 +248,33 @@
             <li>One-tap courier booking</li>
             <li>Return desk and monthly Bangla insights</li>
           </ul>
-          <a class="btn" href="dashboard.html">See Pro features</a>
+          <a class="btn btn-tape" href="dashboard.html">See Pro in the dashboard</a>
         </div>
       </div>
-      <p class="payback lede">Stopping just 5 refused parcels saves Tk 825 a month, more than the Pro fee.</p>
+      <p class="payback">Stop just 5 refused parcels and you save <b class="num">Tk 825</b>, more than the Pro fee.</p>
     </div>
+  </section>
+
+  <!-- Final -->
+  <section class="final" aria-labelledby="final-title">
+    <div class="wrap">
+      <h2 id="final-title">See it handle a real-looking order.</h2>
+      <div class="cta-row">
+        <a class="btn btn-ink" href="chat.html">Play the customer chat</a>
+        <a class="btn btn-ghost" href="dashboard.html">Open the seller dashboard</a>
+      </div>
+    </div>
+    <div class="final-box" aria-hidden="true"></div>
   </section>
 </main>
 
-<footer class="site-footer">
+<footer class="foot">
   <div class="wrap">
     <div>
-      <a class="wordmark" translate="no" href="index.html">ChatCart</a>
-      <p class="note">Team Asterisk, BRAC University. Aethermind 2026, Daily Goods (FMCG) and Retail. Supports SDG 8.3 and SDG 5.b.</p>
+      <a class="logo" href="index.html" translate="no"><span class="logo-box" aria-hidden="true"></span>ChatCart</a>
+      <p>Team Asterisk, BRAC University. Aethermind 2026, Daily Goods (FMCG) and Retail. Supports SDG 8.3 and SDG 5.b.</p>
     </div>
-    <p class="note">This is a static mockup for Round 1. Every name, number and order shown is sample data. Market figures: e-CAB and Pathao via The Business Standard (2024), Meta (2022), EOMSBD (2026). <a href="https://github.com/tahsinmoin-debug/Chatcart">Source on GitHub</a></p>
+    <p>This is a static mockup for Round 1. Every name, number and order shown is sample data; market figures are cited in the problem section. <a href="https://github.com/tahsinmoin-debug/Chatcart">Source on GitHub</a>.</p>
   </div>
 </footer>
 </body>

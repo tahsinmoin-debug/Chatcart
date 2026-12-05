@@ -1,24 +1,25 @@
 /* ChatCart static mockup: shared styles */
 :root {
-  --ink: #231f20;
-  --ink-soft: #4a4546;
-  --paper: #ededea;
+  --ink: #0f1f19;
+  --ink-soft: #46544e;
+  --paper: #f3f5f1;
   --slip: #ffffff;
-  --stone: #d9d9d9;
-  --line: #c9c7c3;
-  --tape: #f2c230;
+  --stone: #dce1dc;
+  --line: #c5ccc6;
+  --tape: #f5c33b;
   --tape-ink: #5a4300;
-  --low: #2e7d4f;
+  --forest: #0f3b2c;
+  --kraft: #c9975b;
+  --low: #1f8a57;
   --mid: #9a6512;
-  --high: #b3261e;
-  --bubble-in: #e4e4e1;
-  --bubble-out: #231f20;
+  --high: #c6352b;
+  --bubble-in: #e3e8e3;
+  --bubble-out: #0f3b2c;
   --radius-lg: 28px;
-  --radius-md: 14px;
+  --radius-md: 16px;
   --radius-sm: 8px;
-  --display: "Oswald", "Arial Narrow", sans-serif;
+  --display: "Anybody", "Arial Narrow", sans-serif;
   --body: "Hind Siliguri", system-ui, sans-serif;
-  --script: "Sacramento", cursive;
   color-scheme: light;
 }
 
@@ -389,3 +390,26 @@ p { margin: 0; }
 .orders { font-variant-numeric: tabular-nums; }
 .side button, .orders tbody tr, .btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 section[id] { scroll-margin-top: 16px; }
+
+
+/* New look (shared with landing) */
+h1, h2, h3 { font-weight: 750; font-stretch: 108%; }
+.btn { font-weight: 650; font-stretch: 110%; }
+.btn-solid { background: var(--forest); border-color: var(--forest); }
+.btn-solid:hover { background: #17503d; }
+.wordmark { font-family: var(--display); font-weight: 800; font-stretch: 125%; font-size: 1.4rem; display: inline-flex; align-items: center; gap: 10px; padding-top: 0; }
+.wordmark::before { content: ""; width: 26px; height: 26px; border-radius: 6px; flex: none; background:
+  linear-gradient(var(--tape), var(--tape)) center / 100% 6px no-repeat,
+  linear-gradient(var(--tape), var(--tape)) center / 6px 100% no-repeat, var(--kraft); }
+.app-header .wordmark { font-size: 1.35rem; }
+.app-header { background: var(--forest); color: #f3f5f1; border-bottom: 0; }
+.app-header .shop .note { color: rgba(243,245,241,.7); }
+.app-header .btn-ghost { color: #f3f5f1; border-color: rgba(243,245,241,.55); }
+.app-header .btn-ghost:hover { background: rgba(243,245,241,.08); }
+.app-header .btn-solid { background: var(--tape); border-color: var(--tape); color: var(--ink); }
+.app-header .avatar { background: var(--kraft); color: var(--ink); }
+.phone { background: #0a0f0d; }
+.side button[aria-selected="true"] { background: var(--forest); }
+.summary strong, .order-card header h2, .detail h2 { font-weight: 750; }
+.orders tbody tr[aria-selected="true"] { background: #fdf3d4; }
+.meter.high i { background: var(--high); }
