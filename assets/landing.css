@@ -379,3 +379,39 @@ html, body { overflow-x: clip; max-width: 100%; }
   .offer { font-size: .9rem; gap: 8px; padding: 7px 14px 7px 12px; max-width: 100%; }
   .offer-big { font-size: 1.08rem; padding: 2px 8px; }
 }
+
+/* Pricing: make Free vs Pro obvious */
+.plans { grid-template-columns: 1fr 1.12fr; align-items: center; gap: 30px; }
+.plan { transition: transform .35s ease, box-shadow .35s ease; }
+.plan.free { background: var(--white); border: 2px solid #ccd3cd; padding: 32px; }
+.plan.pro { padding: 44px 40px; box-shadow: 0 40px 80px rgba(15,59,44,.35), 0 0 0 4px var(--tape); transform: translateY(-6px); }
+.plan.pro::after { display: none; }
+.plan:hover { transform: translateY(-10px); }
+.plan.pro:hover { box-shadow: 0 50px 90px rgba(15,59,44,.45), 0 0 0 4px var(--tape); }
+.plan-tag { font-size: .95rem; color: var(--ink-soft); margin-bottom: -6px; }
+.plan.pro .plan-tag { color: var(--on-dark-soft); }
+.price small { font-size: 1rem; }
+.per-day { margin-top: -6px; color: var(--tape); font-weight: 600; }
+.ribbon { position: absolute; top: 22px; right: -48px; transform: rotate(35deg); background: var(--tape); color: var(--ink); font-family: var(--display); font-weight: 750; font-stretch: 112%; font-size: .85rem; padding: 7px 56px; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+.feat { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: 11px; }
+.feat li { display: flex; align-items: center; gap: 12px; }
+.feat li::before { content: ""; width: 24px; height: 24px; flex: none; border-radius: 50%; background-position: center; background-repeat: no-repeat; background-size: 14px; }
+.feat .yes::before { background-color: #dff2e7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%231f6b44' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.feat .no { color: #9aa49f; text-decoration: line-through; text-decoration-color: rgba(154,164,159,.6); }
+.feat .no::before { background-color: #eef1ee; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7' fill='none' stroke='%23a4aea9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.plan.pro .feat .yes::before { background-color: var(--tape); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%230f3b2c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.feat .plus::after { content: "Pro"; margin-left: 4px; font-family: var(--display); font-weight: 750; font-size: .72rem; font-stretch: 110%; background: rgba(245,195,59,.18); color: var(--tape); border: 1px solid rgba(245,195,59,.5); border-radius: 999px; padding: 1px 8px; }
+@media (max-width: 680px) {
+  .plans { grid-template-columns: 1fr; }
+  .plan.pro { order: -1; padding: 36px 26px; }
+  .ribbon { font-size: .75rem; right: -52px; }
+}
+@media (prefers-reduced-motion: reduce) { .plan:hover, .plan.pro { transform: none; } }
+.ribbon { top: 22px; right: 22px; transform: rotate(4deg); padding: 7px 16px; border-radius: 999px; font-size: .85rem; }
+@media (max-width: 680px) { .ribbon { right: 16px; top: 16px; font-size: .75rem; } .plan.pro .plan-tag { margin-top: 26px; } }
+/* Light sections get depth too */
+.problem, .pricing { position: relative; isolation: isolate; overflow: hidden; }
+.problem { background: radial-gradient(700px 500px at 0% 0%, rgba(201,151,91,.22), transparent 60%), radial-gradient(600px 500px at 100% 100%, rgba(53,178,119,.16), transparent 60%), #eef1ec; }
+.pricing { background: radial-gradient(800px 500px at 100% 0%, rgba(245,195,59,.22), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(31,107,81,.14), transparent 60%), #eef1ec; }
+.problem.grain::after, .pricing.grain::after { opacity: .18; mix-blend-mode: multiply; z-index: 0; }
+.problem .wrap, .pricing .wrap { position: relative; z-index: 2; }

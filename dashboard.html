@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#0f3b2c">
   <link rel="preload" href="assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/fonts.css?v=1796452808">
-  <link rel="stylesheet" href="assets/style.css?v=1796452808">
+  <link rel="stylesheet" href="assets/fonts.css?v=1796454221">
+  <link rel="stylesheet" href="assets/style.css?v=1796454221">
 </head>
-<body>
+<body class="app">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="app-header">
@@ -36,7 +36,7 @@
     <section class="tabpanel" id="panel-orders" role="tabpanel" aria-labelledby="tab-orders">
       <div class="summary">
         <div><strong class="num">14</strong><span>New orders today</span></div>
-        <div><strong class="num" id="sum-need">2</strong><span>Need your confirm</span></div>
+        <div><strong class="num" id="sum-need">2</strong><span>Need your confirmation</span></div>
         <div><strong class="num">Tk 18,450</strong><span>Cash to collect</span></div>
         <div><strong class="num">3</strong><span>Refused this month</span></div>
       </div>
@@ -144,7 +144,7 @@
       chat: [["in", "S size ta gazipur tongi"], ["out", "Apu, order ta confirm korben?"], ["in", "ji confirm"]],
       reasons: [["নতুন নম্বর", "+22"], ["কনফার্মেশন মেসেজে উত্তর দিয়েছেন", "-10"]], note: "Confirmed in chat. Pathao booking PTH-88401." }
   ];
-  const statusText = { wait: ["Needs your confirm", "wait"], asked: ["Confirmation sent", ""], hold: ["On hold", "hold"], booked: ["Courier booked", "done"], delivered: ["Delivered", "done"], cancelled: ["Cancelled", "hold"] };
+  const statusText = { wait: ["Needs your confirmation", "wait"], asked: ["Confirmation sent", ""], hold: ["On hold", "hold"], booked: ["Courier booked", "done"], delivered: ["Delivered", "done"], cancelled: ["Cancelled", "hold"] };
   const riskText = { low: "Low", mid: "Medium", high: "High" };
   const $ = (id) => document.getElementById(id);
   let selected = (location.hash || "").slice(1) || "CC-1043";
@@ -193,6 +193,7 @@
       </div>
       <p class="note">${esc(o.note)}</p>
       ${actions ? `<div class="actions">${actions}</div>` : ""}`;
+    const d = $("detail"); d.classList.remove("swap"); void d.offsetWidth; d.classList.add("swap");
   }
 
   function select(id, focusRow) {
@@ -237,6 +238,7 @@
     }
     if (b.dataset.act === "remind") { toast(`Reminder sent to ${o.name} in Messenger.`); return; }
     renderRows(); renderDetail();
+    document.querySelector(`tr[data-id="${o.id}"] .status`)?.classList.add("flip");
   });
 
   // Returns
@@ -279,5 +281,6 @@
   renderRows(); renderDetail();
 })();
 </script>
+<script src="assets/app-fx.js?v=1796454221"></script>
 </body>
 </html>
