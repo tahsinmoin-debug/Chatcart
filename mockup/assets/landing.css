@@ -359,3 +359,23 @@ html, body { overflow-x: clip; max-width: 100%; }
 .hero h1 .ln { white-space: nowrap; }
 .hero h1 { font-size: clamp(3rem, 6vw, 6rem); }
 @media (max-width: 680px) { .hero h1 { font-size: clamp(2.4rem, 11vw, 3.6rem); } }
+
+/* Free offer sticker */
+.offer {
+  display: inline-flex; align-items: center; gap: 12px; margin: 0 0 26px;
+  background: var(--tape); color: var(--ink); padding: 10px 22px 10px 18px;
+  font-family: "Anek Bangla", var(--display); font-weight: 600; font-size: 1.15rem; line-height: 1.2;
+  transform: rotate(-2.5deg); transform-origin: left center;
+  box-shadow: 0 10px 24px rgba(0,0,0,.28);
+  clip-path: polygon(0 6%, 3% 0, 6% 8%, 9% 0, 12% 6%, 100% 0, 97% 50%, 100% 100%, 12% 94%, 9% 100%, 6% 92%, 3% 100%, 0 94%, 2% 50%);
+}
+.offer-big { font-weight: 800; font-size: 1.55rem; font-variation-settings: "wdth" 115; background: var(--forest); color: var(--tape); padding: 4px 12px; border-radius: 6px; }
+@media (max-width: 680px) {
+  .offer { font-size: 1rem; gap: 10px; padding: 8px 16px 8px 14px; margin-bottom: 20px; }
+  .offer-big { font-size: 1.25rem; padding: 3px 10px; }
+}
+.offer span { white-space: nowrap; }
+@media (max-width: 680px) {
+  .offer { font-size: .9rem; gap: 8px; padding: 7px 14px 7px 12px; max-width: 100%; }
+  .offer-big { font-size: 1.08rem; padding: 2px 8px; }
+}
