@@ -414,3 +414,11 @@ h1, h2, h3 { font-weight: 750; font-stretch: 108%; }
 .orders tbody tr[aria-selected="true"] { background: #fdf3d4; }
 .meter.high i { background: var(--high); }
 .wordmark::before { width: 30px; height: 28px; border-radius: 0; background: url(logo-mark-dark.svg) center / contain no-repeat; }
+
+/* Phone fixes */
+html, body { overflow-x: clip; max-width: 100%; }
+@media (max-width: 640px) {
+  .app-header .wrap { flex-wrap: wrap; }
+  .app-header .shop { font-size: .95rem; }
+  .app-header .btn { font-size: .85rem; padding: 6px 12px; min-height: 36px; }
+}
